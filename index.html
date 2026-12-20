@@ -228,11 +228,18 @@
   .contact .sec-head h2{color:#fff}
   .contact .lead{max-width:860px;margin:0;font-size:18px;line-height:1.75}
   .contact-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 40px}
-  .contact-btns a{background:#fff;border-radius:16px;color:var(--ink);text-decoration:none;
+  .contact-btns a{background:#fff;border-radius:16px;color:var(--ink);text-decoration:none;cursor:pointer;
     padding:26px 24px;font-weight:700;font-size:17px;line-height:1.65;min-height:104px;
-    display:flex;flex-direction:column;justify-content:center;gap:5px;box-shadow:0 14px 34px rgba(11,33,56,.22)}
-  .contact-btns a:hover{background:var(--pale)}
+    display:flex;flex-direction:column;justify-content:center;gap:5px;box-shadow:0 14px 34px rgba(11,33,56,.22);
+    transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+  .contact-btns a:hover{background:var(--pale);box-shadow:0 20px 44px rgba(11,33,56,.34);transform:translateY(-3px)}
+  .contact-btns a:active{transform:translateY(-1px);box-shadow:0 12px 28px rgba(11,33,56,.28)}
+  .contact-btns a:focus-visible{outline:3px solid var(--light-blue);outline-offset:3px}
   .contact-btns a small{font-weight:400;color:var(--sub);font-size:16px}
+  .contact-btns a .go{margin-top:8px;color:var(--navy);font-size:16px}
+  .contact-btns a .go::after{content:" →";color:var(--blue)}
+  .contact-note{margin:-22px 0 40px;font-size:16px;color:#c9dcee}
+  .contact-note a{color:#fff;font-weight:700}
   .addr{border-top:1px solid rgba(255,255,255,.3);padding-top:28px;line-height:1.75;font-size:16px}
   .addr strong{font-size:18px}
   .addr a{color:#fff;font-weight:700}
@@ -268,6 +275,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
+    .contact-btns a{transition:none}
+    .contact-btns a:hover,.contact-btns a:active{transform:none}
   }
 </style>
 </head>
@@ -680,7 +689,7 @@
     <ol class="flow">
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path class="accent" d="M4.5 7.5L12 13l7.5-5.5"/></svg></span><strong>お問い合わせ</strong>
-        <p>フォームまたはメールで、テーマ・対象・希望時期をお知らせください。決まっていない段階でも構いません。</p>
+        <p>お問い合わせフォームまたはメールで、テーマ・対象・希望時期をお知らせください。決まっていない段階でも構いません。</p>
       </li>
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19v-3.5H4z"/><path class="accent" d="M8 9.5h8M8 12.5h5"/></svg></span><strong>無料の事前相談</strong>
@@ -743,19 +752,23 @@
     <p class="lead">まずは、お話を聞かせてください。<br>
     テーマが固まっていなくても大丈夫です。近い項目からご連絡ください。</p>
     <div class="contact-btns">
-      <a href="mailto:kano@14tc.net?subject=%E7%A0%94%E4%BF%AE%E3%83%BB%E8%AC%9B%E6%BC%94%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVRId3UBauxaBRAL7rz16s3DDD1_41VQa9VygASyQS27td0w/viewform" target="_blank" rel="noopener noreferrer" aria-label="研修・講演について、お問い合わせフォームで相談する（新しいタブで開きます）">
         研修・講演について相談する
         <small>テーマが決まっていなくても大丈夫です</small>
+        <span class="go">フォームで相談する</span>
       </a>
-      <a href="mailto:kano@14tc.net?subject=%E7%B5%8C%E5%96%B6%E6%94%AF%E6%8F%B4%E3%83%BB%E4%BA%8B%E6%A5%AD%E6%89%BF%E7%B6%99%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVRId3UBauxaBRAL7rz16s3DDD1_41VQa9VygASyQS27td0w/viewform" target="_blank" rel="noopener noreferrer" aria-label="経営支援・事業承継について、お問い合わせフォームで相談する（新しいタブで開きます）">
         経営支援・事業承継について相談する
         <small>課題整理の段階からでも大丈夫です</small>
+        <span class="go">フォームで相談する</span>
       </a>
-      <a href="mailto:kano@14tc.net?subject=%E7%94%9F%E6%88%90AI%E6%B4%BB%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfVRId3UBauxaBRAL7rz16s3DDD1_41VQa9VygASyQS27td0w/viewform" target="_blank" rel="noopener noreferrer" aria-label="生成AI活用について、お問い合わせフォームで相談する（新しいタブで開きます）">
         生成AI活用について相談する
         <small>まずは無料30分チェックから</small>
+        <span class="go">フォームで相談する</span>
       </a>
     </div>
+    <p class="contact-note">カードを押すと、お問い合わせフォームが新しいタブで開きます。メールで送りたい場合は、<a href="mailto:kano@14tc.net">kano@14tc.net</a> 宛てに直接お送りください。</p>
     <div class="addr">
       <strong>14 Turn Around Consulting（14TC）</strong><br>
       代表　鹿野 博之　／　京都府京都市伏見区<br>
